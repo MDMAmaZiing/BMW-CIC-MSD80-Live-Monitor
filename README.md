@@ -8,7 +8,7 @@
 
 *N54 Boost in der Mac-Vorschau mit simulierten Werten. Geschwindigkeit und Tankfüllstand sind nur in der Vorschau belegt und bleiben im Auto leer.*
 
-[N54 Boost herunterladen (Testversion)](N54-Boost-M3-0.4.6-CIC-USB-Test.zip) · [CFW mit Originalmonitor herunterladen](CIC-MSD80-USB-Installation.zip) · [Installation](#installation) · [Ladedruck verstehen](#ladedruck-verstehen) · [Messwerte auswerten](#messwerte-auswerten)
+[N54 Boost herunterladen](N54-Boost-M3-0.4.6-CIC-USB-Test.zip) · [CFW mit Originalmonitor herunterladen](CIC-MSD80-USB-Installation.zip) · [Installation](#installation) · [Ladedruck verstehen](#ladedruck-verstehen) · [Messwerte auswerten](#messwerte-auswerten)
 
 ![Fahransicht mit Drehzahl, relativem Ladedruck, Öltemperatur, Kühlmitteltemperatur, Drehmoment und geschätzter Leistung](Driving.png)
 
@@ -34,7 +34,7 @@ Die Grundlage bilden **CFW 0.9.2** und **BMW CIC Live Monitor 0.5.7** von [josem
 ## N54 Boost mit M3-Instrumenten
 
 > [!IMPORTANT]
-> **Testversion.** 0.4.6 ist am Mac geprüft, aber noch nicht im Auto bestätigt. Die Vorversion 0.4.5 lief auf einem E90 mit N54 im Stand. Maßgeblich bleiben immer die Originalinstrumente.
+> **Auf dem CIC getestet.** 0.4.6 läuft nach Angabe des Fahrzeughalters sehr gut auf dem CIC Professional eines E90 mit N54. Die App wird weiter getestet, um Fehler zu finden und sie zu verbessern. Maßgeblich bleiben immer die Originalinstrumente.
 
 - **M3-Ansicht:** weiße Skalen, rote Zeiger, Drehzahl bis 9.000 U/min
 - **Ladedruck:** Ist, Soll und Spitzenwert relativ zur Umgebung in bar
