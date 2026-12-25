@@ -2,17 +2,23 @@
 
 **Ladedruck, Drehzahl und Temperaturen auf dem originalen iDrive-Display.** Der Live Monitor läuft direkt im CIC Professional. Er liest die Messwerte über den eingebauten Diagnosedienst aus. Für die Anzeige brauchst du weder ein Smartphone noch einen externen OBD-Adapter.
 
-[USB-Paket herunterladen](CIC-MSD80-USB-Installation.zip) · [Installation](#installation) · [Ladedruck verstehen](#ladedruck-verstehen) · [Messwerte auswerten](#messwerte-auswerten)
+**Neu:** [N54 Boost 0.4.6](#n54-boost-mit-m3-instrumenten) zeigt Drehzahl und Ladedruck in Rundinstrumenten im M3-Stil.
+
+![N54 Boost mit zwei großen Rundinstrumenten, roten Zeigern und Ladedruck in der Mitte](M3.png)
+
+*N54 Boost in der Mac-Vorschau mit simulierten Werten. Geschwindigkeit und Tankfüllstand sind nur in der Vorschau belegt und bleiben im Auto leer.*
+
+[N54 Boost herunterladen (Testversion)](N54-Boost-M3-0.4.6-CIC-USB-Test.zip) · [CFW mit Originalmonitor herunterladen](CIC-MSD80-USB-Installation.zip) · [Installation](#installation) · [Ladedruck verstehen](#ladedruck-verstehen) · [Messwerte auswerten](#messwerte-auswerten)
 
 ![Fahransicht mit Drehzahl, relativem Ladedruck, Öltemperatur, Kühlmitteltemperatur, Drehmoment und geschätzter Leistung](Driving.png)
 
-*Beispielansicht mit simulierten Werten, erzeugt aus dem Originalcode des Live Monitors. Die Zahlen sind keine Messung aus einem Fahrzeug.*
+*Originalmonitor 0.5.7: Beispielansicht mit simulierten Werten, erzeugt aus dem Originalcode des Live Monitors. Die Zahlen sind keine Messung aus einem Fahrzeug.*
 
 ## Wofür ist das Projekt gedacht?
 
 Du kannst beim Warmlaufen Öl- und Kühlmitteltemperatur getrennt verfolgen, den höchsten Ladedruck einer Sitzung nachsehen und Messwerte für eine spätere Auswertung speichern. Die App zeigt Motordaten an. Sie verändert weder Ladedruckvorgaben noch Motorkennfelder.
 
-Dieses Repository bündelt **CFW 0.9.2** und **BMW CIC Live Monitor 0.5.7** von [josemalm32](https://github.com/josemalm32) mit einer deutschen Anleitung und eigenen Prüfwerkzeugen. Die native Oberfläche ist je nach CIC-Sprache englisch oder spanisch. Der interne Ordnername `n57-monitor` ist auch beim N54 korrekt.
+Die Grundlage bilden **CFW 0.9.2** und **BMW CIC Live Monitor 0.5.7** von [josemalm32](https://github.com/josemalm32) mit einer deutschen Anleitung und eigenen Prüfwerkzeugen. Dazu kommt **N54 Boost**, eine nichtkommerzielle Abwandlung des Live Monitors 0.5.10 mit M3-Ansicht. Beide Apps lassen sich nebeneinander installieren. Öffne immer nur eine davon. Die native Oberfläche ist je nach CIC-Sprache englisch oder spanisch. Der interne Ordnername `n57-monitor` ist auch beim N54 korrekt.
 
 | Funktion | Wo du sie findest |
 |---|---|
@@ -25,7 +31,48 @@ Dieses Repository bündelt **CFW 0.9.2** und **BMW CIC Live Monitor 0.5.7** von 
 | Steuergerätekennung und Verbindungsstatus | **Diagnostics** |
 | Persönliche Warnschwellen, Spitzenwerte zurücksetzen, CSV-Aufnahme und Export | **Settings** |
 
+## N54 Boost mit M3-Instrumenten
+
+> [!IMPORTANT]
+> **Testversion.** 0.4.6 ist am Mac geprüft, aber noch nicht im Auto bestätigt. Die Vorversion 0.4.5 lief auf einem E90 mit N54 im Stand. Maßgeblich bleiben immer die Originalinstrumente.
+
+- **M3-Ansicht:** weiße Skalen, rote Zeiger, Drehzahl bis 9.000 U/min
+- **Ladedruck:** Ist, Soll und Spitzenwert relativ zur Umgebung in bar
+- **Weitere Werte:** Öl- und Kühlmitteltemperatur, Drehmoment und daraus berechnete Leistung
+- **Fünf Ansichten:** auf der Seite FAHREN mit hoch und runter umschalten, die Auswahl bleibt gespeichert
+- **Schnellere Anzeige:** überträgt nur geänderte Bildbereiche und sendet neue Messwerte sofort
+
+**Korrigierter Ist-Ladedruck:** Das MSD80-Profil des Originalmonitors liest `0x4205`. Dieser Wert ist nach der [Beschreibung der Diagnosedatei](https://emdzej.github.io/ediabasx-docs-sgbd/sgbd/MSD80_alt) ein Differenzdruck, wird aber wie ein absoluter Druck behandelt. N54 Boost liest stattdessen `0x58DD`, den Druck vor der Drosselklappe. Den Unterdruck im Saugrohr zeigt dieser Wert nicht.
+
+| Merkmal | Stand |
+|---|---|
+| Ist-Ladedruck | Mit 0.4.5 zeigte ein Steuergerät der Variante 4131 bei stehendem Motor 0,01 bar. Ein Vergleich unter Last steht aus. |
+| Geschwindigkeit und Tank | Keine geprüfte Datenquelle, im Auto leer |
+| Sprache | M3-Ansicht deutsch, die anderen Ansichten teilweise englisch oder spanisch |
+| Bildtempo | Im Auto etwa vier bis fünf Bilder pro Sekunde (0.4.5). Seitenwechsel dauern bis zu einer Sekunde. |
+
+### N54 Boost installieren
+
+Das Paket enthält nur die App. **CFW 0.9.2 muss bereits installiert sein**, siehe [Installation](#installation).
+
+1. Entpacke [N54-Boost-M3-0.4.6-CIC-USB-Test.zip](N54-Boost-M3-0.4.6-CIC-USB-Test.zip) auf einen eigenen leeren FAT32-Stick. Im Hauptordner liegen dann `plugins`, `licenses`, `CFW` und `copie_scr.sh`.
+2. Lösche die leere Datei `CFW/logs_only` nicht. Mit ihr kopiert das CIC beim Einstecken nur Protokolle auf den Stick.
+3. Stecke den Stick im Stand und bei stabiler Stromversorgung in das hochgefahrene CIC und warte etwa eine Minute.
+4. Wähle **Einstellungen → CFW → Install and manage apps → + N54 Boost**. Warte, bis `Working...` verschwindet, und starte das CIC über **Restart CIC (apply changes)** neu.
+
+Zum Entfernen wähle dort **N54 Boost → Remove N54 Boost**. Der Originalmonitor bleibt installiert.
+
+SHA-256 von `N54-Boost-M3-0.4.6-CIC-USB-Test.zip`
+
+```text
+db234fc9df45abd8d8ea814bc8b83119c3b1b4c25d72372c15da3fcbd1d3cefa
+```
+
+Der Quellcode mit Mac-Vorschau und Tests liegt in [N54-Boost-0.4.6-Quellcode.zip](N54-Boost-0.4.6-Quellcode.zip). Die Änderungen je Version stehen darin unter `monitor/docs/CHANGELOG.md`.
+
 ## Bisheriger Teststand
+
+Dieser Abschnitt und die folgenden beschreiben CFW und den Originalmonitor 0.5.7.
 
 | Merkmal | Stand |
 |---|---|
@@ -68,6 +115,9 @@ Das GitHub-Archiv **Code → Download ZIP** enthält das gesamte Repository. Fü
 Drehe den Controller oder bewege ihn nach links oder rechts, um die Seite zu wechseln. Auf **Driving** wechselst du mit hoch und runter das Layout. Drücken öffnet die Detailansicht. Mit **BACK** gelangst du zurück.
 
 ## Ladedruck verstehen
+
+> [!NOTE]
+> Am MSD80 kann der Ist-Ladedruck des Originalmonitors fehlen oder falsch sein. Der Grund steht unter [N54 Boost](#n54-boost-mit-m3-instrumenten).
 
 ![Die Motorseite zeigt den absoluten Istwert von 1820 hPa und den absoluten Sollwert von 1880 hPa](Engine.png)
 
