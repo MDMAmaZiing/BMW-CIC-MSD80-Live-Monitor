@@ -8,43 +8,25 @@
 
 *N54 Boost 0.5.8 in der Mac-Vorschau mit simulierten Werten.*
 
-[N54 Boost 0.5.8 Beta herunterladen](N54-Boost-M5-0.5.8-CIC-USB-Test.zip) · [CFW mit Originalmonitor herunterladen](CIC-MSD80-USB-Installation.zip) · [Installation](#installation) · [Ladedruck verstehen](#ladedruck-verstehen) · [Messwerte auswerten](#messwerte-auswerten)
-
-![Fahransicht mit Drehzahl, relativem Ladedruck, Öltemperatur, Kühlmitteltemperatur, Drehmoment und geschätzter Leistung](Driving.png)
-
-*Originalmonitor 0.5.7: Beispielansicht mit simulierten Werten, erzeugt aus dem Originalcode des Live Monitors. Die Zahlen sind keine Messung aus einem Fahrzeug.*
-
-## Wofür ist das Projekt gedacht?
-
-Du kannst beim Warmlaufen Öl- und Kühlmitteltemperatur getrennt verfolgen, den höchsten Ladedruck einer Sitzung nachsehen und Messwerte für eine spätere Auswertung speichern. Die App zeigt Motordaten an. Sie verändert weder Ladedruckvorgaben noch Motorkennfelder.
-
-Die Grundlage bilden **CFW 0.9.2** und **BMW CIC Live Monitor 0.5.7** von [josemalm32](https://github.com/josemalm32) mit einer deutschen Anleitung und eigenen Prüfwerkzeugen. Dazu kommt **N54 Boost**, eine nichtkommerzielle Abwandlung des Live Monitors 0.5.10 mit M5-Ansicht. Beide Apps lassen sich nebeneinander installieren. Öffne immer nur eine davon. Die native Oberfläche ist je nach CIC-Sprache englisch oder spanisch. Der interne Ordnername `n57-monitor` ist auch beim N54 korrekt.
-
-| Funktion | Wo du sie findest |
-|---|---|
-| Drehzahl, relativer Ladedruck, Öl- und Kühlmitteltemperatur | **Driving** mit vier umschaltbaren Layouts |
-| Motordrehmoment und geschätzte Leistung | **Driving**. Die Leistungsanzeige ist eine Berechnung aus Drehmoment und Drehzahl. |
-| Absoluter Ist- und Solldruck, Raildruck, Ansauglufttemperatur und Luftmasse | **Engine** |
-| Zündwinkel, Lambda, Drosselklappe und Wastegate-Ansteuerung | **Petrol**, abhängig von den gelieferten Signalen |
-| Spitzenwerte und Datenquelle | Gewünschten Wert in der Detailansicht auswählen |
-| Zeitverlauf für drei Favoriten | **Charts** über bis zu fünf Minuten |
-| Steuergerätekennung und Verbindungsstatus | **Diagnostics** |
-| Persönliche Warnschwellen, Spitzenwerte zurücksetzen, CSV-Aufnahme und Export | **Settings** |
+[N54 Boost 0.5.8 Beta herunterladen](N54-Boost-M5-0.5.8-CIC-USB-Test.zip) · [CFW mit Originalmonitor herunterladen](CIC-MSD80-USB-Installation.zip) · [N54 Boost installieren](#n54-boost-installieren) · [CFW installieren](#installation) · [Bekannte Fehler](#teststand-und-bekannte-fehler) · [Ladedruck verstehen](#ladedruck-verstehen) · [Messwerte auswerten](#messwerte-auswerten)
 
 ## N54 Boost mit M5-Instrumenten
 
 > [!IMPORTANT]
 > **Beta-Version.** 0.5.8 funktioniert nach Angabe des Fahrzeughalters auf dem CIC Professional eines E90 mit N54. Sie hat aber noch Beta-Status und wird weiter getestet, um Fehler zu beheben und die Funktionen zu verbessern. Maßgeblich bleiben immer die Originalinstrumente.
 
-- **Fahren:** Tempo, Drehzahl, Ladedruck (Ist, Soll, Spitze), Leistung, Drehmoment, Öl- und Kühlmittelwerte, Gang, Tank und Stellung der Abgasklappe auf einer Seite
-- **Injektoren:** Einspritzzeit und Laufunruhe für alle sechs Zylinder
-- **Performance:** Zeiten 0–100 und 100–200 km/h als Richtwerte, dazu die Höchstwerte der Sitzung
-- **Diagnose:** Fehlerspeicher des Motorsteuergeräts lesen und löschen
-- **Fünf Ansichten:** auf der Seite FAHREN mit hoch und runter umschalten, die Auswahl bleibt gespeichert
+**Neu: Injektoren live.** Die Seite zeigt Einspritzzeit und Laufunruhe für alle sechs Zylinder nebeneinander.
 
 ![Seite Injektoren mit Einspritzzeit und Laufunruhe für sechs Zylinder](Injektoren.png)
 
 *Seite Injektoren in der Mac-Vorschau mit simulierten Werten.*
+
+**Weitere Funktionen**
+
+- **Fahren:** Tempo, Drehzahl, Ladedruck (Ist, Soll, Spitze), Leistung, Drehmoment, Öl- und Kühlmittelwerte, Gang, Tank und Stellung der Abgasklappe auf einer Seite
+- **Performance:** Zeiten 0–100 und 100–200 km/h als Richtwerte, dazu die Höchstwerte der Sitzung
+- **Diagnose:** Fehlerspeicher des Motorsteuergeräts lesen und löschen
+- **Fünf Ansichten:** auf der Seite FAHREN mit hoch und runter umschalten, die Auswahl bleibt gespeichert
 
 **Fehlerspeicher löschen:** Das ist die einzige Funktion, die etwas im Auto ändert. Sie geht erst nach dem Auslesen und einer Rückfrage. Bei laufendem Motor ist sie gesperrt. Notiere die Codes vorher, denn Löschen lässt sich nicht rückgängig machen und behebt keine Ursache. Es kann auch die Prüfbereitschaft für die Abgasuntersuchung zurücksetzen.
 
@@ -87,13 +69,26 @@ SHA-256 von `N54-Boost-M5-0.5.8-CIC-USB-Test.zip`
 
 Der Quellcode mit Mac-Vorschau und Tests liegt in [N54-Boost-0.5.8-Quellcode.zip](N54-Boost-0.5.8-Quellcode.zip). Die Änderungen je Version stehen darin unter `monitor/docs/CHANGELOG.md`.
 
-**Ältere Version:** 0.4.6 mit [M3-Ansicht](M3.png) gibt es weiterhin als [USB-Paket](N54-Boost-M3-0.4.6-CIC-USB-Test.zip) und [Quellcode](N54-Boost-0.4.6-Quellcode.zip).
+## Wofür ist das Projekt gedacht?
 
-SHA-256 von `N54-Boost-M3-0.4.6-CIC-USB-Test.zip`
+![Fahransicht mit Drehzahl, relativem Ladedruck, Öltemperatur, Kühlmitteltemperatur, Drehmoment und geschätzter Leistung](Driving.png)
 
-```text
-db234fc9df45abd8d8ea814bc8b83119c3b1b4c25d72372c15da3fcbd1d3cefa
-```
+*Originalmonitor 0.5.7: Beispielansicht mit simulierten Werten, erzeugt aus dem Originalcode des Live Monitors. Die Zahlen sind keine Messung aus einem Fahrzeug.*
+
+Du kannst beim Warmlaufen Öl- und Kühlmitteltemperatur getrennt verfolgen, den höchsten Ladedruck einer Sitzung nachsehen und Messwerte für eine spätere Auswertung speichern. Die App zeigt Motordaten an. Sie verändert weder Ladedruckvorgaben noch Motorkennfelder.
+
+Die Grundlage bilden **CFW 0.9.2** und **BMW CIC Live Monitor 0.5.7** von [josemalm32](https://github.com/josemalm32) mit einer deutschen Anleitung und eigenen Prüfwerkzeugen. Dazu kommt **N54 Boost**, eine nichtkommerzielle Abwandlung des Live Monitors 0.5.10 mit M5-Ansicht. Beide Apps lassen sich nebeneinander installieren. Öffne immer nur eine davon. Die native Oberfläche ist je nach CIC-Sprache englisch oder spanisch. Der interne Ordnername `n57-monitor` ist auch beim N54 korrekt.
+
+| Funktion | Wo du sie findest |
+|---|---|
+| Drehzahl, relativer Ladedruck, Öl- und Kühlmitteltemperatur | **Driving** mit vier umschaltbaren Layouts |
+| Motordrehmoment und geschätzte Leistung | **Driving**. Die Leistungsanzeige ist eine Berechnung aus Drehmoment und Drehzahl. |
+| Absoluter Ist- und Solldruck, Raildruck, Ansauglufttemperatur und Luftmasse | **Engine** |
+| Zündwinkel, Lambda, Drosselklappe und Wastegate-Ansteuerung | **Petrol**, abhängig von den gelieferten Signalen |
+| Spitzenwerte und Datenquelle | Gewünschten Wert in der Detailansicht auswählen |
+| Zeitverlauf für drei Favoriten | **Charts** über bis zu fünf Minuten |
+| Steuergerätekennung und Verbindungsstatus | **Diagnostics** |
+| Persönliche Warnschwellen, Spitzenwerte zurücksetzen, CSV-Aufnahme und Export | **Settings** |
 
 ## Bisheriger Teststand
 
