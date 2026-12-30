@@ -2,72 +2,115 @@
 
 **Ladedruck, Drehzahl und Temperaturen auf dem originalen iDrive-Display.** Der Live Monitor läuft direkt im CIC Professional. Er liest die Messwerte über den eingebauten Diagnosedienst aus. Für die Anzeige brauchst du weder ein Smartphone noch einen externen OBD-Adapter.
 
-**Neu:** [N54 Boost 0.5.8 (Beta)](#n54-boost-mit-m5-instrumenten) mit Instrumenten im Stil des M5 F90, Injektorwerten und Fehlerspeicher. Die Version funktioniert auf dem CIC, wird aber weiter getestet, um Fehler zu beheben und die Funktionen zu verbessern.
+**Neu:** [N54 Boost 0.5.19 (Beta)](#n54-boost-mit-m5-instrumenten) mit Ganganzeige für das Automatikgetriebe, Klappensteuerung, drei Sprachen und stabilerer Verbindung. [Was ist neu, was ist besser?](#neu-in-0519) Die App wird weiter getestet, Fehler können vorkommen.
 
 ![N54 Boost mit km/h-Anzeige links, Drehzahlmesser rechts und Ladedruck in der Mitte](M5.png)
 
-*N54 Boost 0.5.8 in der Mac-Vorschau mit simulierten Werten.*
+*N54 Boost 0.5.19 in der Mac-Vorschau mit simulierten Werten.*
 
-[N54 Boost 0.5.8 Beta herunterladen](N54-Boost-M5-0.5.8-CIC-USB-Test.zip) · [CFW mit Originalmonitor herunterladen](CIC-MSD80-USB-Installation.zip) · [N54 Boost installieren](#n54-boost-installieren) · [CFW installieren](#installation) · [Bekannte Fehler](#teststand-und-bekannte-fehler) · [Ladedruck verstehen](#ladedruck-verstehen) · [Messwerte auswerten](#messwerte-auswerten)
+[N54 Boost 0.5.19 Beta herunterladen](N54-Boost-M5-0.5.19-CIC-USB-Test.zip) · [Neu in 0.5.19](#neu-in-0519) · [Injektoren](#injektoren-live) · [CFW mit Originalmonitor herunterladen](CIC-MSD80-USB-Installation.zip) · [N54 Boost installieren](#n54-boost-installieren) · [CFW installieren](#installation) · [Bekannte Fehler](#teststand-und-bekannte-fehler) · [Ladedruck verstehen](#ladedruck-verstehen) · [Messwerte auswerten](#messwerte-auswerten)
 
 ## N54 Boost mit M5-Instrumenten
 
 > [!IMPORTANT]
-> **Beta-Version.** 0.5.8 funktioniert nach Angabe des Fahrzeughalters auf dem CIC Professional eines E90 mit N54. Sie hat aber noch Beta-Status und wird weiter getestet, um Fehler zu beheben und die Funktionen zu verbessern. Maßgeblich bleiben immer die Originalinstrumente.
+> **Beta-Version.** N54 Boost funktioniert auf dem CIC Professional eines E90 mit N54, zuletzt getestet mit 0.5.18 im Stand und während der Fahrt. Alles wird weiterhin getestet, um Fehler zu beheben und die Funktionen zu verbessern. Fehler können vorkommen. In 0.5.19 ist vor allem die Klappenautomatik dazugekommen. **Diese Version ist bisher nur am Mac geprüft, noch nicht im Auto.** Die Automatik ist zuerst ausgeschaltet. Maßgeblich bleiben immer die Originalinstrumente.
 
-**Neu: Injektoren live.** Die Seite zeigt Einspritzzeit und Laufunruhe für alle sechs Zylinder nebeneinander.
+### Neu in 0.5.19
+
+Alle Angaben im Vergleich zu 0.5.8, der letzten Version auf dieser Seite.
+
+**Neue Funktionen**
+
+- **Ganganzeige für das Automatikgetriebe:** P, R, N und D, dazu S und M, jeweils mit Gang (D3, S3, M3)
+- **Klappensteuerung:** Die Abgasklappe lässt sich im Stand von Hand testen. Die neue Klappenautomatik hält sie in D zu und in S und M auf, auch während der Fahrt.
+- **Drei Sprachen:** Deutsch, Englisch und Polnisch, umschaltbar unter **Optionen**. Deutsch ist voreingestellt.
+- **Neue Werte:** Batteriespannung und Getriebetemperatur
+
+**Verbesserungen**
+
+- **Stabilere Verbindung:** Sie bleibt offen, wenn Rückfahrkamera oder Navi die App verdecken. Früher half danach teils nur ein CIC-Neustart.
+- **Glaubwürdigere Leistung:** Leistung und Drehmoment werden jetzt aus der Luftmasse geschätzt. Vorher waren sie deutlich zu hoch.
+- **CSV-Export:** Er läuft im Hintergrund, zeigt den Fortschritt und überspringt Dateien, die schon auf dem Stick sind.
+- **Startproblem:** Einmal ließ sich die Anzeige bis zum CIC-Neustart nicht mehr öffnen. Die vermutete Ursache ist behoben, sonst erscheint jetzt ein klarer Hinweis.
+- **Aufgeräumte Fahrseite:** neue Anordnung der Werte in der Mitte
+
+### Injektoren live
+
+Die Seite zeigt Einspritzzeit und Laufunruhe für alle sechs Zylinder nebeneinander.
 
 ![Seite Injektoren mit Einspritzzeit und Laufunruhe für sechs Zylinder](Injektoren.png)
 
 *Seite Injektoren in der Mac-Vorschau mit simulierten Werten.*
 
-**Weitere Funktionen**
+### Weitere Funktionen
 
-- **Fahren:** Tempo, Drehzahl, Ladedruck (Ist, Soll, Spitze), Leistung, Drehmoment, Öl- und Kühlmittelwerte, Gang, Tank und Stellung der Abgasklappe auf einer Seite
+- **Fahren:** Tempo, Drehzahl, Ladedruck (Ist, Soll, Spitze), Leistung, Drehmoment, Öl-, Kühlmittel- und Getriebetemperatur, Batterie, Gang, Tank und Stellung der Abgasklappe auf einer Seite
 - **Performance:** Zeiten 0–100 und 100–200 km/h als Richtwerte, dazu die Höchstwerte der Sitzung
 - **Diagnose:** Fehlerspeicher des Motorsteuergeräts lesen und löschen
 - **Fünf Ansichten:** auf der Seite FAHREN mit hoch und runter umschalten, die Auswahl bleibt gespeichert
 
-**Fehlerspeicher löschen:** Das ist die einzige Funktion, die etwas im Auto ändert. Sie geht erst nach dem Auslesen und einer Rückfrage. Bei laufendem Motor ist sie gesperrt. Notiere die Codes vorher, denn Löschen lässt sich nicht rückgängig machen und behebt keine Ursache. Es kann auch die Prüfbereitschaft für die Abgasuntersuchung zurücksetzen.
+### Was etwas im Auto ändert
+
+![Seite Optionen mit Klappentest, Klappenautomatik und Sprachauswahl](Optionen.png)
+
+*Seite Optionen in der Mac-Vorschau, hier mit eingeschalteter Klappenautomatik.*
+
+Die App liest fast nur. Drei Funktionen greifen ein:
+
+| Funktion | So ist sie abgesichert |
+|---|---|
+| **Fehlerspeicher löschen** | Nur nach dem Auslesen und einer Rückfrage, bei laufendem Motor gesperrt |
+| **Klappentest von Hand** | Nur bei 0 km/h und Hebel in P, höchstens 20 Sekunden |
+| **Klappenautomatik** | Zuerst aus. Jeder Befehl gilt 10 Sekunden und wird erneuert, danach entscheidet wieder das Motorsteuergerät. In D gibt sie die Klappe ab 4.000 U/min oder 0,5 bar Ladedruck frei. |
+
+- **Fehlerspeicher:** Notiere die Codes vorher. Löschen lässt sich nicht rückgängig machen und behebt keine Ursache. Es kann auch die Prüfbereitschaft für die Abgasuntersuchung zurücksetzen.
+- **Klappe:** Teste die Automatik zuerst im Stand und schalte sie aus, wenn etwas klappert, ruckelt oder eine Warnlampe leuchtet. Eine geänderte Klappensteuerung kann im Straßenverkehr unzulässig sein und die Betriebserlaubnis betreffen. Kläre das vorher.
 
 **Ist-Ladedruck:** Das MSD80-Profil des Originalmonitors liest `0x4205`. Dieser Wert ist nach der [Beschreibung der Diagnosedatei](https://emdzej.github.io/ediabasx-docs-sgbd/sgbd/MSD80_alt) ein Differenzdruck, wird aber wie ein absoluter Druck behandelt. N54 Boost liest stattdessen `0x58DD`, den Druck vor der Drosselklappe. Den Unterdruck im Saugrohr zeigt dieser Wert nicht.
 
 ### Teststand und bekannte Fehler
 
-Die Angaben stammen aus Tests an einem einzelnen Auto mit Steuergerätevariante 4131, zuletzt ausgewertet mit 0.5.7.
+Die Angaben stammen aus Tests an einem einzelnen Auto mit Steuergerätevariante 4131 und Automatikgetriebe, zuletzt mit 0.5.18.
 
 | Merkmal | Stand |
 |---|---|
-| Fehlerspeicher | Lesen und Löschen haben funktioniert |
-| Abgasklappe | AUF und ZU stimmen |
+| Ganganzeige | P, R, N, D und S stimmten, M ist noch nicht ausdrücklich bestätigt. Sie funktioniert nur mit der getesteten Getriebevariante `0204534D2007`, sonst erscheint nur der Gang. |
+| Abgasklappe | Die Anzeige stimmte. Befehle von Hand nahm das Steuergerät an, die Stellung fiel aber teils vorzeitig zurück. |
+| Klappenautomatik | **Im Auto noch nicht getestet** |
+| Sprachen | Umschaltung und Texte am Mac geprüft. Englisch und Polnisch hat noch kein Muttersprachler gelesen. |
+| Verbindung | Eine offene Verbindung hielt auch hinter Kamera und Navi. Öffnest du die App erst einige Minuten nach dem CIC-Start, kann der Aufbau scheitern. Dann hilft ein CIC-Neustart. |
+| Aussetzer | Fragt ein zweites Gerät dasselbe Steuergerät ab, etwa ein Zusatzdisplay, können Werte kurz ausfallen und die Klappe kann zurückfallen |
+| Tempo | Passte während der Fahrt zu Gang und Drehzahl |
+| Ist-Ladedruck | Lag unter Last nahe am Sollwert. Ein Vergleich mit einem zweiten Messgerät steht aus. |
+| Leistung und Drehmoment | Schätzung aus der Luftmasse, kein Prüfstandswert |
+| Öldruck | **Unzuverlässig.** Offensichtlich falsche Werte blendet die App aus, andere können trotzdem falsch sein. Maßgeblich ist die rote Öllampe. |
+| Getriebetemperatur | Bei warmem Getriebe noch nicht geprüft |
 | Tank | Stimmte bei fast leerem Tank, weiter noch nicht geprüft |
 | Einspritzzeit | Alle sechs Zylinder liefern Werte, ohne Vergleich mit einem Diagnosegerät |
 | Laufunruhe | Springt stark, zur Beurteilung der Injektoren noch nicht geeignet |
-| Ist-Ladedruck | Nullpunkt stimmt bei stehendem Motor. Ein Vergleich unter Last steht aus. |
-| Tempo | Zeigt im Stand 0, während der Fahrt noch nicht geprüft |
-| Öldruck | **Unzuverlässig.** Offensichtlich falsche Werte blendet 0.5.8 aus, andere können trotzdem falsch sein. Maßgeblich ist die rote Öllampe. |
-| Aussetzer | Fragt ein zweites Gerät dasselbe Steuergerät ab, können Werte kurz ausfallen |
-| Verbindung | Der Diagnosedienst des CIC antwortete nach erneutem Öffnen der App teils nicht mehr. Dann hilft ein CIC-Neustart, 0.5.8 weist darauf hin. |
+| Fehlerspeicher | Lesen und Löschen haben funktioniert |
 
 ### N54 Boost installieren
 
 Das Paket enthält nur die App. **CFW 0.9.2 muss bereits installiert sein**, siehe [Installation](#installation).
 
-1. Entpacke [N54-Boost-M5-0.5.8-CIC-USB-Test.zip](N54-Boost-M5-0.5.8-CIC-USB-Test.zip) auf einen eigenen leeren FAT32-Stick. Im Hauptordner liegen dann `plugins`, `licenses`, `CFW` und `copie_scr.sh`.
+1. Entpacke [N54-Boost-M5-0.5.19-CIC-USB-Test.zip](N54-Boost-M5-0.5.19-CIC-USB-Test.zip) auf einen eigenen leeren FAT32-Stick. Im Hauptordner liegen dann `plugins`, `licenses`, `CFW` und `copie_scr.sh`.
 2. Lösche die leere Datei `CFW/logs_only` nicht. Mit ihr kopiert das CIC beim Einstecken nur Protokolle auf den Stick.
 3. Stecke den Stick im Stand und bei stabiler Stromversorgung in das hochgefahrene CIC und warte etwa eine Minute.
-4. Öffne **Einstellungen → CFW → Install and manage apps** und wähle **+ N54 Boost**, bei einer älteren Version **N54 Boost → Update to 0.5.8**. Warte, bis `Working...` verschwindet.
+4. Öffne **Einstellungen → CFW → Install and manage apps** und wähle **+ N54 Boost**, bei einer älteren Version **N54 Boost → Update to 0.5.19**. Warte, bis `Working...` verschwindet.
 5. Starte das CIC über **Restart CIC (apply changes)** neu. Nach einem Update öffnet die App sonst nicht.
 
 Zum Entfernen wähle dort **N54 Boost → Remove N54 Boost**. Der Originalmonitor bleibt installiert.
 
-SHA-256 von `N54-Boost-M5-0.5.8-CIC-USB-Test.zip`
+SHA-256 von `N54-Boost-M5-0.5.19-CIC-USB-Test.zip`
 
 ```text
-0d5026139a5522235342458eb3dc4ce72cc4fd034eeb85c507086e7f2882f125
+e97bb71ad27765be5bcbae8c83212fbae4a3aad5308a3642dd02e45e55ef8f9f
 ```
 
-Der Quellcode mit Mac-Vorschau und Tests liegt in [N54-Boost-0.5.8-Quellcode.zip](N54-Boost-0.5.8-Quellcode.zip). Die Änderungen je Version stehen darin unter `monitor/docs/CHANGELOG.md`.
+Der Quellcode mit Mac-Vorschau und Tests liegt in [N54-Boost-0.5.19-Quellcode.zip](N54-Boost-0.5.19-Quellcode.zip). Die Änderungen je Version stehen darin unter `monitor/docs/CHANGELOG.md`.
+
+**Vorherige Version:** 0.5.8 gibt es weiterhin als [USB-Paket](N54-Boost-M5-0.5.8-CIC-USB-Test.zip) und [Quellcode](N54-Boost-0.5.8-Quellcode.zip).
 
 ## Wofür ist das Projekt gedacht?
 
