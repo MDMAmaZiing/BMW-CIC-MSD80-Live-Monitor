@@ -70,14 +70,15 @@ Die App liest fast nur. Drei Funktionen greifen ein:
 
 ### Teststand und bekannte Fehler
 
-Die Angaben stammen aus Tests an einem einzelnen Auto mit Steuergerätevariante 4131 und Automatikgetriebe, zuletzt mit 0.5.18.
+Die Angaben stammen aus Tests an einem einzelnen Auto mit Steuergerätevariante 4131 und Automatikgetriebe, zuletzt mit 0.5.18. Ausnahmen sind die Zeilen Sprachen und Andere CIC-Firmware, sie beruhen auf der Rückmeldung eines Testers.
 
 | Merkmal | Stand |
 |---|---|
 | Ganganzeige | P, R, N, D und S stimmten, M ist noch nicht ausdrücklich bestätigt. Sie funktioniert nur mit der getesteten Getriebevariante `0204534D2007`, sonst erscheint nur der Gang. |
 | Abgasklappe | Die Anzeige stimmte. Befehle von Hand nahm das Steuergerät an, die Stellung fiel aber teils vorzeitig zurück. |
 | Klappenautomatik | **Im Auto noch nicht getestet** |
-| Sprachen | Umschaltung und Texte am Mac geprüft. Englisch und Polnisch hat noch kein Muttersprachler gelesen. |
+| Sprachen | Laut Rückmeldung eines Testers funktionieren Englisch und Polnisch auf seinem CIC, auch die polnischen Buchstaben stimmen |
+| Andere CIC-Firmware | Auf einem CIC mit `B1003-500-0947B` brach mit 0.5.8 die Verbindung nach einigen Minuten ab. Ob das mit 0.5.19 behoben ist, ist noch offen. |
 | Verbindung | Eine offene Verbindung hielt auch hinter Kamera und Navi. Öffnest du die App erst einige Minuten nach dem CIC-Start, kann der Aufbau scheitern. Dann hilft ein CIC-Neustart. |
 | Aussetzer | Fragt ein zweites Gerät dasselbe Steuergerät ab, etwa ein Zusatzdisplay, können Werte kurz ausfallen und die Klappe kann zurückfallen |
 | Tempo | Passte während der Fahrt zu Gang und Drehzahl |
